@@ -161,6 +161,8 @@ This repository is wired for **GitHub Actions Pages deployment** through
 2. Open the GitHub repository → **Settings** → **Pages**.
 3. Under **Build and deployment**, set **Source** to **GitHub Actions**.
 4. Open the **Actions** tab and wait for **Deploy to GitHub Pages** to finish.
+   If a run started before Pages was enabled, re-run it from the Actions tab
+   after changing the Pages source.
 5. Visit:
 
    **https://yussufbiyik.github.io/neuro-refiner/**
