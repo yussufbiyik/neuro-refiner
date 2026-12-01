@@ -150,6 +150,42 @@ npm run build
 npm run preview
 ```
 
+## Deploy on GitHub Pages
+
+This repository is wired for **GitHub Actions Pages deployment** through
+`.github/workflows/deploy.yml`.
+
+[![Deploy to GitHub Pages](https://github.com/yussufbiyik/neuro-refiner/actions/workflows/deploy.yml/badge.svg)](https://github.com/yussufbiyik/neuro-refiner/actions/workflows/deploy.yml)
+
+1. Push the repository to `main`.
+2. Open the GitHub repository → **Settings** → **Pages**.
+3. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+4. Open the **Actions** tab and wait for **Deploy to GitHub Pages** to finish.
+5. Visit:
+
+   **https://yussufbiyik.github.io/neuro-refiner/**
+
+The workflow reads the Pages base path automatically, builds with the correct
+`BASE_PATH`, creates `build/.nojekyll`, and publishes only the static `build/`
+artifact. It runs on every push to `main`, and can also be started manually from
+the Actions tab.
+
+For a manual project-page build, pass the repository base path:
+
+```powershell
+$env:BASE_PATH = "/neuro-refiner"
+npm run build
+New-Item -ItemType File build/.nojekyll -Force
+```
+
+To preview a base-path build locally, serve the contents of `build/` from a
+`/neuro-refiner/` subdirectory. A plain `npm run dev` remains at the domain root
+because `BASE_PATH` is empty by default.
+
+The site works over GitHub Pages’ HTTPS, which is required for WebGPU and OPFS.
+The first visitor still downloads the pinned 219.1 MB model to their own browser;
+the server only hosts the static application.
+
 The adapter is `@sveltejs/adapter-static`; deploy the `build/` directory to a
 static host. Model cache is scoped to the origin you serve it from.
 
@@ -286,6 +322,7 @@ src/lib/screens/      Refine, Chat, Benchmark
 src/lib/overlays/     boot, system/model, recipe archive
 src/lib/components/   terminal chrome, bins, diff rendering
 static/fonts/         bundled IBM Plex Mono + Martian Mono (OFL)
+.github/workflows/    GitHub Pages deployment
 ```
 
 ## Honest limitations
