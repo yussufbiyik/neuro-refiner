@@ -17,6 +17,18 @@
 	const isMalice = $derived(bin.id === 'malice');
 	const isFrolic = $derived(bin.id === 'frolic');
 	const meterWidth = $derived(Math.min(100, multiplier * 100));
+	const binLabel = $derived(i18n.t(bin.label));
+	const shortcutKey = $derived(
+		i18n.lang === 'tr'
+			? bin.id === 'malice'
+				? 'K'
+				: bin.id === 'dread'
+					? 'D'
+					: bin.id === 'woe'
+						? 'E'
+						: 'Ş'
+			: bin.key
+	);
 	const effectLabel = $derived(
 		isMalice
 			? i18n.t('FIXED SUPPRESSION')
@@ -36,13 +48,13 @@
 	style={`--bin-color:${bin.color};--effect:${meterWidth}%`}
 	data-bin={bin.id}
 	role="group"
-	aria-label={`${bin.label} ${i18n.t('BIN')}. ${i18n.t('{count} neurons filed. Effective multiplier {value}. Drop a marked block here to file it.', { count, value: multiplier.toFixed(2) })}`}
+	aria-label={`${binLabel} ${i18n.t('BIN')}. ${i18n.t('{count} neurons filed. Effective multiplier {value}. Drop a marked block here to file it.', { count, value: multiplier.toFixed(2) })}`}
 	title={`${i18n.t(bin.description)} ${i18n.t('Drop a marked block here.')}`}
 >
 	<div class="bin-main">
 		<div class="bin-head">
-			<span class="bin-key">[{bin.key}]</span>
-			<span class="bin-label">{bin.label}</span>
+			<span class="bin-key">[{shortcutKey}]</span>
+			<span class="bin-label">{binLabel}</span>
 			<span class="bin-count">{count.toString().padStart(6, '0')}</span>
 		</div>
 		<div class="bin-readout">
@@ -54,7 +66,7 @@
 	{#if hovered}
 		<div class="release" aria-hidden="true">
 			<span>{i18n.t('RELEASE TO FILE')}</span>
-			<strong>→ {bin.label}</strong>
+			<strong>→ {binLabel}</strong>
 		</div>
 	{/if}
 </section>

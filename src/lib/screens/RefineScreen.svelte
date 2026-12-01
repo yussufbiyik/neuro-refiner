@@ -617,16 +617,16 @@
 		if (event.ctrlKey || event.metaKey || event.altKey) return;
 		if (!selected.size) return;
 		const key = event.key.toLowerCase();
-		if (key === 'm') {
+		if (key === 'm' || key === 'k') {
 			event.preventDefault();
 			assignSelected('malice');
 		} else if (key === 'd') {
 			event.preventDefault();
 			assignSelected('dread');
-		} else if (key === 'w') {
+		} else if (key === 'w' || key === 'e') {
 			event.preventDefault();
 			assignSelected('woe');
-		} else if (key === 'f') {
+		} else if (key === 'f' || key === 'ş' || key === 's') {
 			event.preventDefault();
 			assignSelected('frolic');
 		}
@@ -661,7 +661,7 @@
 				recentMaliceVersion++;
 			}, 520);
 		}
-		const label = BINS[bin].label;
+		const label = i18n.t(BINS[bin].label);
 		statusMessage = i18n.t('FILED {count} → {label}', {
 			count: String(count).padStart(3, '0'),
 			label
@@ -773,7 +773,7 @@
 				aria-label={i18n.t('MLP neuron field. Drag diagonally to select a rectangular block. Shift extends, Control toggles single neurons. Press M, D, W or F to file marked neurons. Unbinned neurons remain acceptable.')}
 				aria-rowcount={FIELD_ROWS}
 				aria-colcount={FIELD_COLUMNS}
-				aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight Shift+ArrowUp Shift+ArrowDown Shift+ArrowLeft Shift+ArrowRight Space m d w f"
+				aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight Shift+ArrowUp Shift+ArrowDown Shift+ArrowLeft Shift+ArrowRight Space m k d w e f ş s"
 				aria-activedescendant={gridFocused ? `neuron-${focusIndex}` : undefined}
 				onfocus={() => (gridFocused = true)}
 				onblur={() => (gridFocused = false)}
@@ -803,7 +803,21 @@
 								style={`--vibe-size:${cell.vibeSize}px;--vibe-weight:${cell.vibeWeight};--vibe-light:${cell.vibeBrightness};--vibe-glow:${cell.vibeGlow}`}
 								role="gridcell"
 								aria-selected={cell.selected}
-								aria-label={`${neuronRef(cell.g)}. Reading ${cell.value}. ${cell.state === 0 ? 'Unbinned; acceptable' : cell.state === 1 ? 'Filed dread' : cell.state === 2 ? 'Filed woe' : cell.state === 3 ? 'Filed malice' : 'Filed frolic'}.`}
+								aria-label={`${neuronRef(cell.g)}. ${i18n.t('Reading {value}', { value: cell.value })}. ${
+									cell.state === 0
+										? i18n.t('Unbinned; acceptable')
+										: i18n.t('Filed {bin}', {
+												bin: i18n.t(
+													cell.state === 1
+														? 'DREAD'
+														: cell.state === 2
+															? 'WOE'
+															: cell.state === 3
+																? 'MALICE'
+																: 'FROLIC'
+												)
+											})
+								}`}
 							>
 								{cell.value}
 							</span>
@@ -890,17 +904,17 @@
 					</button>
 				</div>
 				<div class="sel-mix">
-					<span class="mix malice"><i></i>MALICE {selectionStats.mix.malice}</span>
-					<span class="mix dread"><i></i>DREAD {selectionStats.mix.dread}</span>
-					<span class="mix woe"><i></i>WOE {selectionStats.mix.woe}</span>
-					<span class="mix frolic"><i></i>FROLIC {selectionStats.mix.frolic}</span>
+					<span class="mix malice"><i></i>{i18n.t('MALICE')} {selectionStats.mix.malice}</span>
+					<span class="mix dread"><i></i>{i18n.t('DREAD')} {selectionStats.mix.dread}</span>
+					<span class="mix woe"><i></i>{i18n.t('WOE')} {selectionStats.mix.woe}</span>
+					<span class="mix frolic"><i></i>{i18n.t('FROLIC')} {selectionStats.mix.frolic}</span>
 					<span class="mix free"><i></i>{i18n.t('UNBINNED')} {selectionStats.mix.unbinned}</span>
 				</div>
 				<div class="sel-actions">
 					<button type="button" class="btn small" onclick={openOverride}>
 						{i18n.t('OVERRIDE')}{selectionStats.overrides ? ` ${selectionStats.overrides}` : ''}
 					</button>
-					<button type="button" class="btn small danger" onclick={() => assignSelected('malice')}>MALICE</button>
+					<button type="button" class="btn small danger" onclick={() => assignSelected('malice')}>{i18n.t('MALICE')}</button>
 					<button
 						type="button"
 						class="btn small quiet"
@@ -955,15 +969,15 @@
 				value={recipe.intensity}
 				style={`--pct:${(recipe.intensity / 2) * 100}%`}
 				aria-label={i18n.t('Global influence multiplier for Dread and Woe bins')}
-				aria-valuetext={`${recipe.intensity.toFixed(2)}×; DREAD ${recipe.effectiveBins.dread.toFixed(2)}, WOE ${recipe.effectiveBins.woe.toFixed(2)}`}
+				aria-valuetext={`${recipe.intensity.toFixed(2)}×; ${i18n.t('DREAD')} ${recipe.effectiveBins.dread.toFixed(2)}, ${i18n.t('WOE')} ${recipe.effectiveBins.woe.toFixed(2)}`}
 				oninput={setIntensity}
 			/>
 			<span class="global-bound">2</span>
 		</div>
 		<div class="global-readout">
-			<span class="g-dread">DREAD {recipe.effectiveBins.dread.toFixed(2)}×</span>
-			<span class="g-woe">WOE {recipe.effectiveBins.woe.toFixed(2)}×</span>
-			<span class="g-frolic">FROLIC {recipe.effectiveBins.frolic.toFixed(2)}×</span>
+			<span class="g-dread">{i18n.t('DREAD')} {recipe.effectiveBins.dread.toFixed(2)}×</span>
+			<span class="g-woe">{i18n.t('WOE')} {recipe.effectiveBins.woe.toFixed(2)}×</span>
+			<span class="g-frolic">{i18n.t('FROLIC')} {recipe.effectiveBins.frolic.toFixed(2)}×</span>
 			<span class="g-acceptable">{i18n.t('ACCEPTABLE (UNBINNED) 1.000×')}</span>
 		</div>
 	</div>
@@ -973,7 +987,7 @@
 			<div class="ghost-head">
 				<span class="ghost-count">{String(selectedCount).padStart(3, '0')}</span>
 				<span class="ghost-unit">{i18n.t('NEURONS')}</span>
-				<span class="ghost-file">{hoveredBin ? `${i18n.t('RELEASE TO FILE')} → ${BINS[hoveredBin].label}` : i18n.t('DRAG TO FILE')}</span>
+				<span class="ghost-file">{hoveredBin ? `${i18n.t('RELEASE TO FILE')} → ${i18n.t(BINS[hoveredBin].label)}` : i18n.t('DRAG TO FILE')}</span>
 			</div>
 			<div class="ghost-digits">
 				{#each ghostValues as value}

@@ -254,6 +254,11 @@ Bins are actual drag targets. Drop the marked block into **MALICE**, **DREAD**,
 **WOE**, or **FROLIC**. The four equal-width bins are ordered by multiplier,
 smallest first, and show live counts and effective multipliers.
 
+In the Turkish interface the same bins are shown as **KÖTÜLÜK**, **DEHŞET**,
+**ELEM**, and **ŞENLİK**. Their localized shortcuts are `K`, `D`, `E`, and `Ş`;
+the English interface keeps `M`, `D`, `W`, and `F`. Both sets are accepted by
+the field. Internal recipe ids and file compatibility are unchanged.
+
 - Base multipliers: MALICE `0.00x`, DREAD `0.10x`, WOE `0.50x`, FROLIC `1.10x`.
 - The global-influence slider multiplies DREAD and WOE simultaneously
   (`0x-2x`). At the default `1.00x`, the bins are `0.10x` and `0.50x`; at
@@ -308,7 +313,7 @@ share codes. No recipe ever contains weights, activations, or conversation data.
 | Field | Arrow keys | Move focus; `Shift` extends |
 | Field | `Space` | Toggle focused neuron |
 | Field | `Ctrl` / `Cmd` + `A` | Select the focused/visible layer |
-| Field | `M` / `D` / `W` / `F` | File marked block into Malice / Dread / Woe / Frolic |
+| Field | `M` / `D` / `W` / `F` (TR: `K` / `D` / `E` / `Ş`) | File marked block into Malice / Dread / Woe / Frolic |
 | Chat | `Enter` / `Shift+Enter` | Send / newline |
 
 ## Project map

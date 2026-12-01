@@ -231,9 +231,9 @@
 					<dl class="kv rail-kv">
 						<dt>{i18n.t('MODEL')}</dt><dd>{MODEL_SPEC.displayName}</dd>
 						<dt>{i18n.t('FILED')}</dt><dd>{recipe.counts.filed.toLocaleString()} {i18n.t('NEURONS')}</dd>
-						<dt>MALICE</dt><dd>{recipe.counts.malice}</dd>
-						<dt>DREAD / WOE</dt><dd>{recipe.counts.dread} / {recipe.counts.woe}</dd>
-						<dt>FROLIC</dt><dd>{recipe.counts.frolic}</dd>
+						<dt>{i18n.t('MALICE')}</dt><dd>{recipe.counts.malice}</dd>
+						<dt>{i18n.t('DREAD')} / {i18n.t('WOE')}</dt><dd>{recipe.counts.dread} / {recipe.counts.woe}</dd>
+						<dt>{i18n.t('FROLIC')}</dt><dd>{recipe.counts.frolic}</dd>
 						<dt>{i18n.t('UNBINNED')}</dt><dd>{recipe.counts.unbinned.toLocaleString()} / {i18n.t('ACCEPTABLE')}</dd>
 						<dt>{i18n.t('GLOBAL INFLUENCE')}</dt><dd>{recipe.intensity.toFixed(2)}×</dd>
 						<dt>{i18n.t('EFFECT')}</dt><dd>{recipe.isEmpty ? '1.000×' : `${recipe.fieldEffect.toFixed(3)}×`}</dd>

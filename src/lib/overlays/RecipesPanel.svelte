@@ -259,7 +259,7 @@
 					<div class="wc-name">{recipe.name || i18n.t('UNTITLED REFINEMENT')}</div>
 					<div class="wc-stats">
 						<span><b>{recipe.counts.filed.toLocaleString()}</b> {i18n.t('FILED')}</span>
-						<span><b>{recipe.counts.malice}</b> MALICE</span>
+						<span><b>{recipe.counts.malice}</b> {i18n.t('MALICE')}</span>
 						<span><b>{recipe.isEmpty ? '1.000×' : `${recipe.fieldEffect.toFixed(3)}×`}</b> {i18n.t('EFFECT')}</span>
 					</div>
 					<div class="wc-actions">
@@ -363,10 +363,10 @@
 						</label>
 					</div>
 					<div class="recipe-numbers">
-						<div><span>MALICE</span><b>{recipe.counts.malice}</b><small>0.00×</small></div>
-						<div><span>DREAD</span><b>{recipe.counts.dread}</b><small>{recipe.effectiveBins.dread.toFixed(2)}×</small></div>
-						<div><span>WOE</span><b>{recipe.counts.woe}</b><small>{recipe.effectiveBins.woe.toFixed(2)}×</small></div>
-						<div><span>FROLIC</span><b>{recipe.counts.frolic}</b><small>{recipe.effectiveBins.frolic.toFixed(2)}×</small></div>
+						<div><span>{i18n.t('MALICE')}</span><b>{recipe.counts.malice}</b><small>0.00×</small></div>
+						<div><span>{i18n.t('DREAD')}</span><b>{recipe.counts.dread}</b><small>{recipe.effectiveBins.dread.toFixed(2)}×</small></div>
+						<div><span>{i18n.t('WOE')}</span><b>{recipe.counts.woe}</b><small>{recipe.effectiveBins.woe.toFixed(2)}×</small></div>
+						<div><span>{i18n.t('FROLIC')}</span><b>{recipe.counts.frolic}</b><small>{recipe.effectiveBins.frolic.toFixed(2)}×</small></div>
 						<div><span>{i18n.t('UNBINNED / ACCEPTABLE')}</span><b>{recipe.counts.unbinned.toLocaleString()}</b><small>1.00×</small></div>
 						<div><span>{i18n.t('GLOBAL INFLUENCE')}</span><b>{recipe.intensity.toFixed(2)}×</b><small>{i18n.t('BASE')} {recipe.bins.dread.toFixed(2)} / {recipe.bins.woe.toFixed(2)}</small></div>
 					</div>
