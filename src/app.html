@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="text-scale" content="scale" />
+		<meta name="color-scheme" content="dark" />
+		<meta name="theme-color" content="#030706" />
+		<meta
+			name="description"
+			content="Neuro Refiner: a local, device-only cognitive refinement workstation. Sort SmolLM2 MLP neurons and hear the difference."
+		/>
+		<title>NEURO REFINER // MACRODATA REFINEMENT</title>
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<style>
+			html,
+			body {
+				margin: 0;
+				background: #030706;
+				color: #7cf3e1;
+			}
+			.noscript-boot {
+				font: 12px/1.7 "Courier New", monospace;
+				padding: 28px;
+			}
+		</style>
+		%sveltekit.head%
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<noscript>
+			<div class="noscript-boot">
+				NEURO REFINER / MACRODATA REFINEMENT<br />
+				THIS TERMINAL REQUIRES JAVASCRIPT AND WEBGPU.<br />
+				ENABLE JAVASCRIPT, USE A RECENT CHROME OR EDGE BUILD, AND RELOAD.
+			</div>
+		</noscript>
+		<div style="display: contents">%sveltekit.body%</div>
+	</body>
+</html>
