@@ -12,6 +12,71 @@ Everything happens on your device: custom WebGPU inference, per-neuron
 intervention, local model caching, local recipe storage. No backend, accounts,
 telemetry, or cloud inference.
 
+## Screenshots
+
+All screenshots below were captured from the local WebGPU build with a mounted
+SmolLM2 model, 56 filed neurons, a completed vibe profile, and a finished
+benchmark run. They are not mockups.
+
+### Refine
+
+[![NEURO REFINER field with four bins and profiled neuron typography](docs/screenshots/refine.png)](docs/screenshots/refine.png)
+
+The number field after calibration and profiling. The typography is the visual
+identity: frequency changes number size, relative contribution changes
+brightness, behavioral specificity adds a faint glow, and consistency changes
+font weight. Drag a rectangle, then file it with the first letter of a bin
+(`M`, `D`, `W`, `F`).
+
+### Chat and benchmark
+
+<p align="center">
+  <a href="docs/screenshots/chat.png"><img src="docs/screenshots/chat.png" width="49%" alt="Local chat with an edited recipe"></a>
+  <a href="docs/screenshots/benchmark.png"><img src="docs/screenshots/benchmark.png" width="49%" alt="Completed six-prompt benchmark"></a>
+</p>
+
+Left: a real local chat with an edited recipe. Right: a completed six-prompt
+baseline-versus-edited run. The benchmark compares the same greedy generations
+and calculates token-level LCS divergence; it is a text metric, not a claim
+about meaning.
+
+### Recipe archive
+
+[![Recipe archive with generated share code](docs/screenshots/recipes.png)](docs/screenshots/recipes.png)
+
+The working field can be named, archived locally, exported as `.nrf`, or
+compressed into an `NR2.` transfer code / `#nr=` URL fragment. Recipes contain
+neuron addresses and multipliers, never model weights.
+
+## How it works
+
+1. **Mount the model once.** The first visit downloads the pinned SmolLM2-360M
+   GGUF into the browser’s OPFS cache. Later visits reuse it. No prompt or token
+   leaves the device.
+2. **Calibrate the field.** The engine runs a fixed probe and captures real MLP
+   activations for all 32 × 2,560 neurons. Those are normalized into the
+   three-decimal readings shown in the field.
+3. **Build the vibe profile.** In the background, eight fixed activation probes
+   sample per-neuron frequency, magnitude, variance, and relative contribution.
+   Two behavior probes suppress interleaved layer groups and compare the model’s
+   greedy output with baseline to estimate a rough behavioral specificity. The
+   result is cached by model, profile, and prompt-set version. It runs without
+   blocking chat or benchmark inference and is skipped when its cache is valid.
+4. **Sort neurons.** Drag any rectangular block into `MALICE`, `DREAD`, `WOE`, or
+   `FROLIC`, or use the bin’s first letter while a block is marked. Unbinned
+   neurons remain acceptable at `1.000×`. The global influence slider scales
+   Dread and Woe together.
+5. **Hear the difference.** Open Chat in edited mode or run the Benchmark. Both
+   apply the same intervened MLP scales locally; the benchmark renders a
+   baseline/edited diff and records timing and token-level divergence.
+6. **Keep the result.** Name the field to save it to IndexedDB, generate a compact
+   transfer code, or export an `.nrf` file. The model pin is part of the recipe,
+   so a mismatched model cannot be silently loaded.
+
+The deeper implementation notes follow below; start with
+[the field and the model](#the-field-and-the-model) and
+[bins and intervention](#bins-and-intervention).
+
 ## What works
 
 - **Real local inference** with a custom TypeScript + WGSL transformer on WebGPU.
